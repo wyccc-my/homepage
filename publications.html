@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications | Yuechao Wang</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="cv-status.js"></script>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Main</a>
+    <a href="research.html">Research</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="publications.html" aria-current="page">Publications</a>
+    <a hidden data-cv href="cv.html">CV</a>
+  </nav>
+  <main>
+    <h1>Publications</h1>
+    <!-- 在下方每行放一个 DOI，也可以粘贴完整的 https://doi.org/ 链接。无需引号或逗号。 -->
+    <script type="text/plain" id="dois">
+10.1016/j.envpol.2026.129521
+10.1017/jfm.2026.11570
+10.1038/s44182-025-00035-2
+10.1103/bh8w-xjrt
+10.1017/jfm.2025.10528
+10.1063/5.0319330
+10.1029/2025JD044292
+    </script>
+
+    <div id="papers"></div>
+    <noscript>Enable JavaScript to see the DOI list.</noscript>
+
+    <!-- 无 DOI 的论文：把下面这段 article 复制到注释外，再替换文字。
+    <article>
+      <h2>Paper title</h2>
+      <div><strong>Yuechao Wang</strong>, Other authors</div>
+      <p><em>Journal name</em> (Year)</p>
+    </article>
+    -->
+  
+  <style>
+    article { padding: 1.3em 0; font-size: 0.94em; }
+    article h2 { margin: 0 0 .4em; font-size: 1.16em; line-height: 1.35; }
+    article h2 a { text-decoration: none; }
+    article h2 a:hover { text-decoration: underline; }
+    article p { margin: .2em 0 0; color: #505866; }
+    article small { color: #636970; }
+  </style>
+  <script>
+    // 以下为自动排版程序。日常只需修改上方 DOI 列表。
+    const fallback = {
+      "10.1016/j.envpol.2026.129521": {
+            "title": "Anisotropic dispersion of tire wear particle clouds challenges spherical-particle models of microplastic transport",
+            "authors": [
+                  "Soohyeon Kang",
+                  "Yuechao Wang",
+                  "Sophie Comer-Warner",
+                  "John W. Scott",
+                  "Jim Best",
+                  "Leonardo P. Chamorro"
+            ],
+            "journal": "Environmental Pollution",
+            "year": 2026
+      },
+      "10.1017/jfm.2026.11570": {
+            "title": "Collective settling and wake-driven interactions of density-heterogeneous particle arrays",
+            "authors": [
+                  "Soohyeon Kang",
+                  "Yuechao Wang",
+                  "Sophie Comer-Warner",
+                  "David Hannah",
+                  "Stefan Krause",
+                  "Jim Best",
+                  "Leonardo P. Chamorro"
+            ],
+            "journal": "Journal of Fluid Mechanics",
+            "year": 2026
+      },
+      "10.1038/s44182-025-00035-2": {
+            "title": "RoboNautilus: a cephalopod-inspired soft robotic siphon for underwater propulsion",
+            "authors": [
+                  "Dominic Flores",
+                  "Sahib Sandhu",
+                  "Alexander White",
+                  "Alexander Yin",
+                  "Ang Leo Li",
+                  "Soohyeon Kang",
+                  "Yuechao Wang",
+                  "Leonardo P. Chamorro",
+                  "Mihai Duduta"
+            ],
+            "journal": "npj Robotics",
+            "year": 2025
+      },
+      "10.1103/bh8w-xjrt": {
+            "title": "Data-driven modeling of a settling sphere in a quiescent medium",
+            "authors": [
+                  "Haoyu Wang",
+                  "Isaac J. G. Lewis",
+                  "Soohyeon Kang",
+                  "Yuechao Wang",
+                  "Leonardo P. Chamorro"
+            ],
+            "journal": "Physical Review Fluids",
+            "year": 2025
+      },
+      "10.1017/jfm.2025.10528": {
+            "title": "On the mechanism and conditions for k⁻¹ scaling in turbulent velocity spectra",
+            "authors": [
+                  "Yaswanth Sai Jetti",
+                  "Shyuan Cheng",
+                  "Yuechao Wang",
+                  "Martin Ostoja-Starzewski",
+                  "Leonardo P. Chamorro"
+            ],
+            "journal": "Journal of Fluid Mechanics",
+            "year": 2025
+      },
+      '10.1063/5.0319330': {
+        title:'Path instability of ascending spheres in aging Laponite clay dispersions',
+        authors:['Yuechao Wang','Haoyu Wang','Soohyeon Kang','Qinghong Tang','Jim Best','Leonardo P. Chamorro'],
+        journal:'Physics of Fluids', year:2026
+      },
+      '10.1029/2025jd044292': {
+        title:'On the Surface Roughness Effects on −1 Spectral Scaling in Atmospheric Boundary Layer',
+        authors:['Yuechao Wang','Yaswanth Sai Jetti','Shyuan Cheng','Bernardo Figueroa-Espinoza','Leonardo P. Chamorro'],
+        journal:'Journal of Geophysical Research: Atmospheres', year:2025
+      }
+    };
+    const list = document.getElementById('papers');
+    const normalize = s => s.trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i,'').toLowerCase();
+    const ids = [...new Set(document.getElementById('dois').textContent.split(/\r?\n/).map(normalize).filter(Boolean))];
+    const valid = id => /^10\.\d{4,9}\/\S+$/.test(id);
+    const path = id => id.split('/').map(encodeURIComponent).join('/');
+    const data = new Map();
+    const failed = new Set();
+    function element(tag, text='') {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      return el;
+    }
+    function render(){
+      list.replaceChildren();
+      const year = id => Number(data.get(id)?.year)||0;
+      for(const id of [...ids].sort((a,b)=>year(b)-year(a))){
+        const paper = data.get(id);
+        const item = element('article');
+        list.append(item);
+        if(!valid(id)){item.textContent='Check DOI: '+id;continue;}
+        const title = element('h2');
+        const link = element('a',paper?.title || id);
+        link.href='https://doi.org/'+path(id);
+        title.append(link);
+        item.append(title);
+        if(!paper){
+          item.append(element('small',failed.has(id)?'Details unavailable. Open the DOI above.':'Loading publication…'));
+          continue;
+        }
+        const names=element('div');
+        paper.authors.forEach((name,i)=>{
+          if(i) names.append(', ');
+          names.append(element(/^Yuechao Wang$/i.test(name)?'strong':'span',name));
+        });
+        const journal=element('p');
+        journal.append(element('em',paper.journal),paper.year?' ('+paper.year+')':'');
+        item.append(names,journal);
+      }
+    }
+    function parse(m){
+      const raw=m.title?.[0]||'';
+      const title=raw.replace(/<sup>\s*[-−]1\s*<\/sup>/gi,'⁻¹').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').trim();
+      if(!title) throw Error('Missing title');
+      const authors=(m.author||[]).map(a=>a.name||[a.given,a.family].filter(Boolean).join(' '));
+      const year=(m.published||m.issued||m['published-online']||m['published-print'])?.['date-parts']?.[0]?.[0];
+      return {title,authors,journal:m['container-title']?.[0]||m.publisher||'',year};
+    }
+    async function load(){
+      const queue=[];
+      for(const id of ids.filter(valid)){
+        let cache;
+        try { cache=JSON.parse(localStorage.getItem('paper:'+id)); } catch {}
+        const saved=id==='10.1016/j.envpol.2026.129521'?fallback[id]:cache?.paper||fallback[id];
+        if(saved) data.set(id,saved);
+        if(!saved || !(Date.now()-cache?.time < 604800000)) queue.push(id);
+      }
+      render();
+      queue.sort((a,b)=>Number(data.has(a))-Number(data.has(b)));
+      for(const id of queue){
+        const controller=new AbortController();
+        const timeout=setTimeout(()=>controller.abort(),8000);
+        try {
+          const response=await fetch('https://api.crossref.org/works/'+path(id),{signal:controller.signal});
+          if(!response.ok) throw Error(response.status);
+          const paper=parse((await response.json()).message);
+          if(id==='10.1016/j.envpol.2026.129521') paper.year=2026;
+          data.set(id,paper);
+          try {localStorage.setItem('paper:'+id,JSON.stringify({time:Date.now(),paper}));}catch{}
+        } catch {failed.add(id);}
+        finally { clearTimeout(timeout); render(); }
+      }
+    }
+    load();
+  </script>
+</main></body></html>

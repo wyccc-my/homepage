@@ -1,117 +1,71 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yuechao Wang | Fluid Mechanics</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#faf9f5;color:#132f3a;font:17px/1.65 system-ui,sans-serif}
-main{width:min(1100px,89%);margin:auto}
-header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-header,footer{padding:24px 0;font-size:14px}
-a{color:inherit;text-underline-offset:5px}
-nav a{text-decoration:none}
-a:hover,summary:hover{color:#ad472a}
-strong{font: bold 24px Georgia}
-article{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:4%;padding:72px 0}
-h1,h2,summary{font:normal 1em Georgia,serif;margin:0;line-height:1.13}
-h1{font-size:clamp(46px,6.6vw,86px);letter-spacing:-.055em;margin:17px 0}
-h2{font-size:36px;letter-spacing:-.03em}
-small{color:#a74427;letter-spacing:.15em;font:bold 12px system-ui;text-transform:uppercase}
-p{color:#425963;max-width:620px}
-section{display:grid;grid-template-columns:30% 1fr;padding:46px 0}
-[hidden]{display:none!important}section,header,footer{border-block-start:1px solid #bcc8c8}
-header{border-top:4px solid #173f4d;border-bottom:1px solid #bcc8c8}
-details{padding:18px 0;border-bottom:1px solid #d4dbd9}
-details:first-child{padding-top:0}
-summary{cursor:pointer;font-size:26px;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary:after{content:'+';float:right;color:#ad472a}
-details[open] summary:after{content:'−'}
-svg{width:100%;display:block}
-button{cursor:pointer;font:inherit;border:1px solid #87a2a5;padding:7px 14px;background:transparent;color:inherit;border-radius:5px}
-aside{position:sticky;top:0;background:#173f4d;color:white;text-align:center;padding:10px;font-size:14px;z-index:2}
-aside button{margin:3px}
-[contenteditable=true]{outline:1px dashed #bb7656;outline-offset:3px}
-@media(max-width:760px){article,section{grid-template-columns:1fr;gap:30px;padding:38px 0}svg{max-width:420px;margin:auto}nav{gap:14px}summary{font-size:22px}header{gap:10px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuechao Wang</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="cv-status.js"></script>
 </head>
 <body>
-<aside hidden id="bar">本地预览 · 编辑栏不会在线上显示
-<button id="edit">编辑文字</button><button id="save">下载新版网页</button></aside>
-<main>
-<header><strong>YW</strong><nav><a href="#about">About</a><a href="#research">Research</a><a href="#contact">Contact</a></nav></header>
-<!-- 个人介绍 -->
-<article id="about">
-<div>
-<small data-edit>Fluid mechanics</small>
-<h1 data-edit>Yuechao Wang</h1>
-<div data-edit>PhD Student in Mechanical Engineering</div>
-<div data-edit>University of Illinois Urbana-Champaign</div>
-<p data-edit>I study how turbulence moves energy across scales, from winds over the ocean to flows in complex fluids.</p>
-<a href="#research">Explore my research ↓</a>
-</div>
-<svg viewBox="0 0 460 360" aria-label="Decorative illustration of flow past a cylinder" role="img">
-<rect width="460" height="360" rx="5" fill="#103744"/>
-<g id="lines" fill="none" stroke="#99dcd4" stroke-width="1.15"></g>
-<circle cx="142" cy="180" r="41" fill="#ed905e"/>
-</svg>
-</article>
-<!-- 研究方向。复制一整行 details 可以增加一项 -->
-<section id="research"><h2>Research</h2><div>
-<details open><summary data-edit>Atmospheric turbulence</summary><p data-edit>I use ship and offshore tower measurements to study how wind fluctuations vary with time scale and height.</p></details>
-<details><summary data-edit>Non-Newtonian flows</summary><p data-edit>I investigate how shear-thinning fluids change the distribution of energy in turbulence.</p></details>
-<details><summary data-edit>Particle dynamics</summary><p data-edit>I study how particles move through fluids and what makes their paths unstable.</p></details>
-</div></section>
-<!-- 论文。删除下面 section 中的 hidden，填入论文信息和链接即可显示 -->
-<section hidden id="publications"><h2>Publications</h2>
-<p><a href="https://doi.org/" data-edit>Paper title</a> · Authors, Journal, Year</p></section>
-<footer id="contact"><span id="email" data-edit>yw125@illinois.edu</span><button id="copy">Copy email</button><a href="#about">Back to top ↑</a></footer>
-</main>
-<script>
-const get=id=>document.getElementById(id);
-const lines=get('lines');
-for(let i=-23;i<=23;i++){
- if(!i)continue;
- let d='';
- for(let x=0;x<=460;x+=2){
- const b=7.5*i,r=x-142;
- const y=180+b+Math.sign(i)*47*Math.exp(-r*r/5100-Math.abs(b)/55)
- +Math.sin(r/34+b/54)*31*Math.exp(-b*b/11000)/(1+Math.exp(-(r-104)/17));
- d+=(x?'L':'M')+x+' '+y.toFixed(2);
- }
- const path=document.createElementNS(lines.namespaceURI,'path');
- path.setAttribute('d',d);path.setAttribute('opacity',.85-Math.abs(i)*.024);lines.append(path);
-}
-get('copy').onclick=async()=>{
- const email=get('email').textContent.trim();
- try{await navigator.clipboard.writeText(email);get('copy').textContent='Copied';setTimeout(()=>get('copy').textContent='Copy email',1600)}
- catch{prompt('Copy email',email)}
-};
-if(location.protocol==='file:'){
- get('bar').hidden=false;
- let editing=false;
- get('edit').onclick=()=>{
- editing=!editing;
- document.querySelectorAll('[data-edit]').forEach(el=>{el.contentEditable=editing?'plaintext-only':'false'});
- document.querySelectorAll('details').forEach(el=>el.open=true);
- get('edit').textContent=editing?'结束编辑':'编辑文字';
- };
- document.addEventListener('click',event=>{if(editing&&event.target.closest('summary'))event.preventDefault()});
- get('save').onclick=()=>{
- const root=document.documentElement.cloneNode(true);
- root.querySelector('#bar').hidden=true;
- root.querySelector('#edit').textContent='编辑文字';
- root.querySelector('#copy').textContent='Copy email';
- root.querySelector('#lines').replaceChildren();
- root.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
- root.querySelectorAll('details').forEach((el,i)=>el.open=i===0);
- root.querySelector('title').textContent=root.querySelector('h1').textContent+' | '+root.querySelector('small').textContent;
- const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+root.outerHTML],{type:'text/html;charset=utf-8'}));
- a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
- };
-}
-</script>
-</body></html>
+  <nav aria-label="Main navigation">
+    <a href="index.html" aria-current="page">Main</a>
+    <a href="research.html">Research</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="publications.html">Publications</a>
+    <a hidden data-cv href="cv.html">CV</a>
+  </nav>
+  <main>
+    <!-- 1. 姓名、身份和联系方式 -->
+    <header>
+        <div>
+            <h1>Yuechao Wang</h1>
+      <p>PhD Student in Mechanical Engineering<br>
+         University of Illinois Urbana-Champaign</p>
+      <button id="email" type="button" title="Copy email">yw125@illinois.edu</button>
+      <span id="status" role="status"></span>
+  </div>
+
+  <img src="images/profile.jpg"
+       alt="Yuechao Wang"
+       class="profile-photo">
+    </header>
+
+    <!-- 2. 个人简介。修改下面 <p> 和 </p> 之间的文字 -->
+    <p>
+    My research focuses on turbulence and experimental fluid mechanics.
+    I primarily use particle image velocimetry (PIV) and particle tracking
+    velocimetry (PTV) to investigate turbulent flows.
+    </p>
+
+    <!-- 3. 研究方向。每个 <li> 对应一条 -->
+    <h2>Research interests</h2>
+    <ul>
+        <li>Spectral scaling in atmospheric turbulence</li>
+        <li>Energy transfer in non-Newtonian turbulence</li>
+        <li>Particle–fluid interactions and instabilities</li>
+    </ul>
+
+    <p style="margin-top:1.5em">
+      <a href="https://scholar.google.com/citations?user=45TiUyIAAAAJ&amp;hl=en">Google Scholar</a> ·
+      <a href="https://orcid.org/0009-0003-0099-6856">ORCID</a><span hidden data-cv> ·
+      <a href="CV.pdf" download style="display:inline-block;border:1px solid currentColor;padding:2px 10px;text-decoration:none">Download CV</a></span>
+    </p>
+  </main>
+
+  <!-- 点击邮箱复制地址 -->
+  <script>
+    const email = document.getElementById('email');
+    const statusText = document.getElementById('status');
+    email.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(email.textContent.trim());
+        statusText.textContent = 'Copied';
+        setTimeout(() => statusText.textContent = '', 2000);
+      } catch {
+        window.prompt('Copy email address', email.textContent.trim());
+      }
+    };
+  </script>
+</body>
+</html>

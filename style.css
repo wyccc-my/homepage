@@ -1,0 +1,120 @@
+/* 全页的背景、文字颜色、字号和行距 */
+body {
+  margin: 0;
+  background: white;
+  color: #202328;
+  font: 19px/1.6 Georgia, "Times New Roman", serif;
+}
+
+/* 正文宽度和上下留白 */
+body {
+  width: 90%;
+  max-width: 930px;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 700px);
+  gap: clamp(32px, 6vw, 70px);
+  margin: clamp(40px, 9vw, 100px) auto;
+}
+
+header { margin-bottom: 2em; }
+p { margin: 0 0 1em; }
+header p { margin-bottom: 0.3em; }
+
+/* 姓名 */
+h1 {
+  margin: 0 0 0.35em;
+  font-size: clamp(36px, 6vw, 50px);
+  font-weight: normal;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+/* 小标题和列表 */
+h2 { font-size: 1.25em; margin: 1.5em 0 0.4em; }
+ul { padding-left: 1.15em; margin: 0; }
+li { margin-bottom: 0.25em; }
+
+/* 邮箱和链接 */
+button {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+a, button {
+  color: #174e83;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+a:hover, button:hover { color: #843e29; }
+#status { font-size: 0.85em; margin-left: 0.4em; }
+
+/* 个人信息和照片左右排列 */
+header {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+/* 个人照片 */
+.profile-photo {
+  width: 230px;
+  height: 230px;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(2);
+  clip-path: inset(25%);
+}
+
+/* 手机端布局 */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+}
+/* 左侧导航 */
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 40px;
+  align-self: start;
+  border-left: 1px solid #d9dfe5;
+}
+nav a {
+  padding: 3px 16px;
+  text-decoration: none;
+  color: #535b66;
+}
+nav a[aria-current] {
+  color: #174e83;
+  font-weight: bold;
+  border-left: 3px solid;
+  margin-left: -2px;
+}
+header { overflow: clip; }
+.profile-photo { flex-shrink: 0; }
+main { min-width: 0; overflow-wrap: anywhere; }
+article { border-bottom: 1px solid #ddd; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 28px;
+}
+figure { margin: 0; }
+figure img { display: block; width: 100%; }
+figcaption { font-size: 0.9em; margin-top: 8px; }
+
+/* 小屏幕把导航移到顶部 */
+@media (max-width: 920px) {
+  body { display: block; max-width: 700px; margin-top: 30px; }
+  nav { position: static; flex-direction: row; flex-wrap: wrap;
+        border: 0; gap: 18px; margin-bottom: 32px; font-size: 17px; }
+  nav a { padding: 0; }
+  nav a[aria-current] { border: 0; margin: 0; border-bottom: 2px solid; }
+}
