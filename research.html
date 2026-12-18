@@ -14,6 +14,109 @@
     details > div { padding: .25em 0 1em 1.1em; }
     details p:last-child { margin-bottom: 0; }
   </style>
+<style>
+#wind{container-type:inline-size;margin:12px 4px 26px;color:#171717;font-family:Georgia,serif}
+#wind .spread{display:flex;position:relative;isolation:isolate;perspective:none;touch-action:pan-y pinch-zoom}
+#wind .leaf{width:50%;box-sizing:border-box;background:white;border:1px solid #aaa;padding:4% 4% 3%;display:flex;flex-direction:column;justify-content:space-between;border-radius:3% 5% 0 2%;box-shadow:0 2px white,0 3px #999,0 5px white,0 6px #333;position:relative}
+#wind .right{border-radius:5% 3% 2% 0}
+#wind .leaf:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#00000008,transparent 7%,transparent 84%,#0002);pointer-events:none}
+#wind .right:after{transform:scaleX(-1);border-radius:4% 15% 3% 7% / 2% 3% 1% 2%}
+#wind svg{width:100%;display:block}
+#wind .strip{font:italic 2.35cqw Georgia;text-align:center;margin:0 0 2cqw}
+#wind .num{text-align:center;font:2cqw Georgia;margin-top:1.5cqw}
+#wind .controls{display:flex;align-items:center;justify-content:space-between;margin:16px auto 0;font:15px Georgia}
+#wind button{font:inherit;color:inherit;text-decoration:none;padding:6px;cursor:pointer}
+#wind button:disabled{opacity:.3;cursor:default}
+#wind .air{animation:gust 5s linear infinite;stroke-dasharray:94 19 20 41}
+@keyframes gust{to{stroke-dashoffset:-348}}
+#wind .turn{position:absolute;top:0;bottom:0;z-index:3;pointer-events:none;backface-visibility:hidden}
+@media(prefers-reduced-motion:reduce){#wind .air{animation:none}}
+#wind .desk{padding:4% 1%;background:transparent}
+#wind .cast{position:absolute;left:44%;width:12%;top:3%;height:94%;mask-image:linear-gradient(transparent,black 10%,black 90%,transparent);opacity:0;z-index:2;background:linear-gradient(90deg,transparent,#111,transparent);pointer-events:none}
+#wind .spread{aspect-ratio:1.6;background:transparent;border:0;box-shadow:none;perspective:none;user-select:none;-webkit-user-select:none}
+#wind .leaf{display:block;padding:0;height:100%;border:0;border-radius:4% 15% 3% 7% / 2% 3% 1% 2%;background:repeating-linear-gradient(90deg,#888 0,#eee 2px,#aaa 3px,#fafafa 5px);overflow:hidden;box-shadow:0 1px #bbb,0 2px #eee,0 3px #999,0 7px 10px -6px #0004}
+#wind .right{border-radius:15% 4% 7% 3% / 3% 2% 2% 1%}
+#wind .paper{position:absolute;inset:0 0 0 4%;overflow:hidden;border-radius:inherit;background:radial-gradient(ellipse at 55% 50%,#fff 25%,#f7f7f7 72%,#d4d4d4);box-shadow:0 0 3px #0005}
+#wind .right .paper{inset:0 4% 0 0}
+#wind .paper img{position:absolute;width:86%;left:7%;top:5%;height:90%;mix-blend-mode:multiply;pointer-events:none}
+#wind .leaf:after{border-radius:inherit;background:linear-gradient(90deg,#1112,transparent 11%,transparent 68%,#0001 88%,#0003 98%,#0005)}
+#wind .right:after{transform:scaleX(-1);border-radius:4% 15% 3% 7% / 2% 3% 1% 2%}
+#wind .slice{position:absolute;top:0;height:100%;overflow:hidden;transform-origin:left center;pointer-events:none;z-index:4}
+/* 翻动时只有单张纸，外沿的叠页留在原位 */
+#wind .slice .leaf{position:absolute;top:0;background:transparent;box-shadow:none}
+#wind .slice .paper{inset:0;box-shadow:none}
+#wind .slice .leaf:after{display:none}
+#wind .spread{cursor:grab}
+#wind .spread:active{cursor:grabbing}
+@media(max-width:560px){#wind .desk{padding:5% 1%}#wind .controls{font-size:14px}}
+/* ===== 书本颜色 ===== */
+#wind {
+  --page-center: #f1ece1;  /* 纸张中心 */
+  --page-edge: #e9ddc4;    /* 纸张边缘 */
+  --ink: #423a2f;          /* 墨水颜色 */
+}
+
+/* 纸张背景 */
+#wind .paper {
+  background: radial-gradient(
+    ellipse at 48% 42%,
+    var(--page-center) 12%,
+    #f3ead8 70%,
+    var(--page-edge) 100%
+  );
+
+  isolation: isolate;
+  box-shadow: 0 0 3px #62482b44;
+}
+
+/* 纸张纤维纹理 */
+#wind .paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='p'%3E%3CfeTurbulence baseFrequency='.54' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+
+  opacity: 0.19;
+  mix-blend-mode: multiply;
+}
+
+/* 书页边缘 */
+#wind .leaf {
+  background: repeating-linear-gradient(
+    90deg,
+    #b7a88e,
+    #e8dcc5 1px,
+    #d7c8ad 3px,
+    #f2eada 4px
+  );
+
+  box-shadow:
+    0 1px #baaa8f,
+    0 2px #eee3cf,
+    0 3px #b6a78c,
+    0 9px 15px -8px #3a281750;
+}
+
+/* 书脊阴影 */
+#wind .leaf::after {
+  background: linear-gradient(
+    90deg,
+    #62441a12,
+    transparent 10%,
+    transparent 76%,
+    #5e411510 91%,
+    #50351636 99%,
+    #48301b53 100%
+  );
+}
+
+/* 让漫画自然融入纸张 */
+#wind .paper img {
+  mix-blend-mode: multiply;
+}
+</style>
 </head>
 <body>
 <nav aria-label="Main navigation">
@@ -40,6 +143,16 @@
       </summary>
 
       <div>
+        <!-- 内嵌漫画 -->
+        <figure id="wind" aria-label="Does wind remember where it comes from?" tabindex="0">
+  <div class="desk"><div class="spread"></div></div>
+  <div class="controls">
+    <button type="button" aria-label="Previous spread">← Back</button>
+    <span aria-live="polite"></span>
+    <button type="button">Next →</button>
+  </div>
+</figure>
+
         <!-- 研究问题 -->
         <p>
           <strong>
@@ -173,5 +286,7 @@
       </div>
     </details>
   </main>
+<script src="wind-book.js"></script>
 </body>
 </html>
+
